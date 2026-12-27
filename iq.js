@@ -739,13 +739,12 @@
       });
       shell.appendChild(btn);
     } else {
-      list = el('div', { class: 'choice-list', role: 'list' });
+      list = el('div', { class: 'choice-list', role: 'group', 'aria-label': 'Answer choices' });
       for (i = 0; i < (q.choices || []).length; i++) {
         btn = el('button', {
           type: 'button',
           class: 'choice-btn',
-          text: String(q.choices[i]),
-          role: 'listitem'
+          text: String(q.choices[i])
         });
         (function (idx, choiceBtn) {
           choiceBtn.addEventListener('click', function () {

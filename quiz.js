@@ -732,7 +732,7 @@
     var btn;
     var cls;
     var chosen;
-    list = el('div', { class: 'choice-list', role: 'list' });
+    list = el('div', { class: 'choice-list', role: 'group', 'aria-label': 'Answer choices' });
     for (i = 0; i < (question.choices || []).length; i++) {
       cls = 'choice-btn';
       chosen = outcome && outcome.response === i;
@@ -744,8 +744,7 @@
       btn = el('button', {
         type: 'button',
         class: cls,
-        text: String(question.choices[i]),
-        role: 'listitem'
+        text: String(question.choices[i])
       });
       if (session.locked) btn.disabled = true;
       (function (idx, choiceBtn) {

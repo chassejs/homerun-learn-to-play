@@ -178,6 +178,13 @@ li { margin-bottom: 0.3rem; }
   outline-offset: 2px;
 }
 
+/* View headings take focus so screen readers announce the new view; they are not
+   controls, so they get no ring. */
+h1[tabindex="-1"]:focus-visible,
+h2[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
 /* Cream ring on navy surfaces so the focus mark stays ≥ 3:1 */
 .app-bar :focus-visible,
 .hero :focus-visible,
