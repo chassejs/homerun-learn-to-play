@@ -460,13 +460,12 @@
       text: 'Question ' + (place.selfIndex + 1) + ' of ' + SELF_REPORT.length
     }));
     intro.push(el('p', { class: 'quiz-prompt', text: q.prompt }));
-    list = el('div', { class: 'choice-list', role: 'list' });
+    list = el('div', { class: 'choice-list', role: 'group', 'aria-label': 'Answer choices' });
     for (i = 0; i < q.options.length; i++) {
       btn = el('button', {
         type: 'button',
         class: 'choice-btn',
-        text: q.options[i].label,
-        role: 'listitem'
+        text: q.options[i].label
       });
       (function (opt) {
         btn.addEventListener('click', function () {
@@ -609,13 +608,12 @@
       });
       shell.appendChild(btn);
     } else {
-      list = el('div', { class: 'choice-list', role: 'list' });
+      list = el('div', { class: 'choice-list', role: 'group', 'aria-label': 'Answer choices' });
       for (i = 0; i < (q.choices || []).length; i++) {
         btn = el('button', {
           type: 'button',
           class: 'choice-btn',
-          text: String(q.choices[i]),
-          role: 'listitem'
+          text: String(q.choices[i])
         });
         (function (idx) {
           btn.addEventListener('click', function () { submitProbe(idx); });

@@ -10,6 +10,16 @@ window.HRL_CHANGELOG = (function () {
 
   return [
     {
+      version: '1.5',
+      date: '2026-12-27',
+      type: 'minor',
+      title: 'Clearer answers for screen readers',
+      highlights: [
+        'Screen readers now announce quiz answers as buttons, so it is clear they can be chosen.',
+        'The red box around page titles is gone.'
+      ]
+    },
+    {
       version: '1.4',
       date: '2026-11-02',
       type: 'minor',

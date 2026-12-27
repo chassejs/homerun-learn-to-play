@@ -4,6 +4,11 @@
 
 Numbering scheme: a minor update adds 0.1; a major update adds 1.0 and resets the minor to 0.
 
+## 1.5 — 2026-12-27
+
+- Screen readers now announce quiz answers as buttons, so it is clear they can be chosen.
+- The red box around page titles is gone.
+
 ## 1.4 — 2026-11-02
 
 - Admin, in the footer, is where you review feedback sent from this browser. You can mark a comment in review or resolved. The email to the club still opens as before.
