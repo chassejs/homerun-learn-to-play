@@ -12,6 +12,8 @@ Numbering scheme: a minor update adds 0.1; a major update adds 1.0 and resets th
 - Timers, scores, and progress counts use even-width digits so they do not jump as the numbers change.
 - Status messages sit below the top bar, and pages leave room so the last lines of a lesson stay readable.
 - Skipping placement now returns you to Home instead of leaving the quiz on screen.
+- Diagram hotspots stay large enough to tap on a phone and tablet, and lesson terms have a full-size tap area.
+- Admin headings no longer keep a red focus box after the screen opens.
 
 ## 1.5 — 2026-12-27
 

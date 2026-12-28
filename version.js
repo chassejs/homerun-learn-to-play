@@ -23,10 +23,10 @@ window.HRL_VERSION = (function () {
 
   // Identity of this specific build. Unlike APP_VERSION it changes on every
   // bump, so the update check can spot a redeploy even at the same label.
-  var BUILD_ID = '376897d2db';
+  var BUILD_ID = 'c2c9891d54';
 
   // When this build was stamped, ISO-8601 UTC.
-  var BUILD_TIME = '2026-12-28T09:19:09Z';
+  var BUILD_TIME = '2026-12-28T09:27:35Z';
 
   // Governs backup/restore compatibility. Incremented independently of
   // APP_VERSION when the exported JSON payload shape changes.

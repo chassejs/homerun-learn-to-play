@@ -183,7 +183,9 @@ li { margin-bottom: 0.3rem; }
 /* View headings take focus so screen readers announce the new view; they are not
    controls, so they get no ring. */
 h1[tabindex="-1"]:focus-visible,
-h2[tabindex="-1"]:focus-visible {
+h2[tabindex="-1"]:focus-visible,
+h3[tabindex="-1"]:focus-visible,
+h4[tabindex="-1"]:focus-visible {
   outline: none;
 }
 
@@ -1116,6 +1118,13 @@ body.reduced-motion .feedback-fab {
   max-width: 100%;
   height: auto;
 }
+.hrl-hotspot:focus {
+  outline: none;
+}
+.hrl-hotspot:focus-visible {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 2px;
+}
 .hrl-svg-tierHero { border-radius: var(--radius-lg); }
 
 .section-diagram {
@@ -1273,11 +1282,12 @@ body.reduced-motion .feedback-fab {
   margin: 0.5rem 0 0.25rem;
 }
 .term-btn {
-  display: inline;
+  display: inline-flex;
+  align-items: center;
   background: none;
   border: none;
-  border-radius: 0;
-  padding: 0.15rem 0;
+  border-radius: var(--radius);
+  padding: 0.2rem 0.15rem;
   margin: 0;
   font: inherit;
   font-weight: 600;
@@ -1286,8 +1296,8 @@ body.reduced-motion .feedback-fab {
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
   cursor: pointer;
-  min-height: 0;
-  min-width: 0;
+  min-height: 44px;
+  min-width: 44px;
   line-height: inherit;
 }
 .term-btn:hover {
@@ -1621,6 +1631,7 @@ button.quiz-dot.wrong::after {
   font-size: var(--text-sm);
   color: var(--color-muted);
   min-height: 1.25em;
+  font-variant-numeric: tabular-nums;
 }
 
 .token {
@@ -2309,16 +2320,6 @@ body.reduced-motion *::after {
     align-items: start;
   }
 
-  .widget-body {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: flex-start;
-  }
-  .widget-body > * {
-    flex: 1 1 16rem;
-    min-width: 0;
-  }
-
   .app-footer > * + *::before {
     content: "·";
     margin-right: 0.75rem;
@@ -2339,6 +2340,31 @@ body.reduced-motion *::after {
 
   .chapter-grid {
     grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .widget-body {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .widget-body > * {
+    flex: 1 1 16rem;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .widget-body,
+  .quiz-hotspot,
+  .section-diagram {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .widget .hrl-svg,
+  .quiz-hotspot .hrl-svg {
+    min-width: 22rem;
+    width: 22rem;
+    max-width: none;
   }
 }
 
