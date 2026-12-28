@@ -59,6 +59,10 @@ window.HRL_MODAL = (function () {
       var key = e.key || e.keyCode;
       if ((key === 'Escape' || key === 'Esc' || key === 27) && isOpen()) {
         close();
+        return;
+      }
+      if ((key === 'Tab' || key === 9) && isOpen()) {
+        trapTab(e);
       }
     });
   }
@@ -81,8 +85,52 @@ window.HRL_MODAL = (function () {
   }
 
   function getFocusable() {
+    var nodes;
+    var out;
+    var i;
+    var node;
+    var style;
     if (!box) return [];
-    return Array.prototype.slice.call(box.querySelectorAll(FOCUSABLE));
+    nodes = box.querySelectorAll(FOCUSABLE);
+    out = [];
+    for (i = 0; i < nodes.length; i++) {
+      node = nodes[i];
+      if (node.disabled) continue;
+      if (node.getAttribute('aria-hidden') === 'true') continue;
+      if (typeof window !== 'undefined' && window.getComputedStyle) {
+        style = window.getComputedStyle(node);
+        if (style && (style.display === 'none' || style.visibility === 'hidden')) continue;
+      }
+      out.push(node);
+    }
+    return out;
+  }
+
+  function trapTab(e) {
+    var list;
+    var first;
+    var last;
+    var active;
+    if (!box) return;
+    list = getFocusable();
+    if (!list.length) {
+      if (e.preventDefault) e.preventDefault();
+      box.setAttribute('tabindex', '-1');
+      box.focus();
+      return;
+    }
+    first = list[0];
+    last = list[list.length - 1];
+    active = document.activeElement;
+    if (e.shiftKey) {
+      if (active === first || !box.contains(active)) {
+        if (e.preventDefault) e.preventDefault();
+        last.focus();
+      }
+    } else if (active === last || !box.contains(active)) {
+      if (e.preventDefault) e.preventDefault();
+      first.focus();
+    }
   }
 
   function open(options) {

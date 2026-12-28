@@ -408,19 +408,19 @@
   }
 
   function hitCircle(x, y, r) {
-    if (r < 22) r = 22;
+    if (r < 50) r = 50;
     return '<circle class="hrl-hotspot-hit" cx="' + nr(x) + '" cy="' + nr(y) +
       '" r="' + nr(r) + '" fill="rgba(0,0,0,0)" stroke="none" pointer-events="all"/>';
   }
 
   function hitRect(x, y, w, h) {
-    if (w < 44) {
-      x = x - (44 - w) / 2;
-      w = 44;
+    if (w < 100) {
+      x = x - (100 - w) / 2;
+      w = 100;
     }
-    if (h < 44) {
-      y = y - (44 - h) / 2;
-      h = 44;
+    if (h < 100) {
+      y = y - (100 - h) / 2;
+      h = 100;
     }
     return '<rect class="hrl-hotspot-hit" x="' + nr(x) + '" y="' + nr(y) +
       '" width="' + nr(w) + '" height="' + nr(h) +

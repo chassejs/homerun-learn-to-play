@@ -40,7 +40,7 @@
   --shadow-card: 0 1px 3px rgba(6, 36, 72, 0.10);
   --shadow-pop:  0 6px 20px rgba(6, 36, 72, 0.18);
 
-  --text-xs:   0.70rem;
+  --text-xs:   0.75rem;
   --text-sm:   0.82rem;
   --text-base: 0.90rem;
   --text-md:   1.00rem;
@@ -76,6 +76,8 @@ html {
   max-width: 100%;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  color-scheme: light;
+  scroll-padding-top: 8.5rem;
 }
 
 html,
@@ -181,7 +183,9 @@ li { margin-bottom: 0.3rem; }
 /* View headings take focus so screen readers announce the new view; they are not
    controls, so they get no ring. */
 h1[tabindex="-1"]:focus-visible,
-h2[tabindex="-1"]:focus-visible {
+h2[tabindex="-1"]:focus-visible,
+h3[tabindex="-1"]:focus-visible,
+h4[tabindex="-1"]:focus-visible {
   outline: none;
 }
 
@@ -244,6 +248,22 @@ textarea {
 textarea {
   min-height: 6.5rem;
   resize: vertical;
+}
+
+input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  min-width: 1.25rem;
+  min-height: 1.25rem;
+  margin: 0 0.45rem 0 0;
+  accent-color: var(--brand-navy);
+  flex: 0 0 auto;
+}
+label:has(input[type="checkbox"]) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
 }
 
 /* ---------------- Skip link ---------------- */
@@ -364,7 +384,7 @@ textarea {
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 1rem 1rem 5.5rem;
 }
 
 .view {
@@ -577,7 +597,8 @@ textarea {
 
 #toast-root {
   position: fixed;
-  bottom: 1.25rem;
+  top: 5.75rem;
+  bottom: auto;
   left: 50%;
   transform: translateX(-50%);
   z-index: 220;
@@ -965,6 +986,7 @@ body.reduced-motion .feedback-fab {
   font-size: var(--text-xs);
   color: var(--color-muted);
   width: 100%;
+  font-variant-numeric: tabular-nums;
 }
 .chapter-badge {
   display: inline-flex;
@@ -1095,6 +1117,13 @@ body.reduced-motion .feedback-fab {
   width: 100%;
   max-width: 100%;
   height: auto;
+}
+.hrl-hotspot:focus {
+  outline: none;
+}
+.hrl-hotspot:focus-visible {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 2px;
 }
 .hrl-svg-tierHero { border-radius: var(--radius-lg); }
 
@@ -1253,11 +1282,12 @@ body.reduced-motion .feedback-fab {
   margin: 0.5rem 0 0.25rem;
 }
 .term-btn {
-  display: inline;
+  display: inline-flex;
+  align-items: center;
   background: none;
   border: none;
-  border-radius: 0;
-  padding: 0;
+  border-radius: var(--radius);
+  padding: 0.2rem 0.15rem;
   margin: 0;
   font: inherit;
   font-weight: 600;
@@ -1266,8 +1296,8 @@ body.reduced-motion .feedback-fab {
   text-decoration-thickness: 1.5px;
   text-underline-offset: 3px;
   cursor: pointer;
-  min-height: 0;
-  min-width: 0;
+  min-height: 44px;
+  min-width: 44px;
   line-height: inherit;
 }
 .term-btn:hover {
@@ -1277,10 +1307,19 @@ body.reduced-motion .feedback-fab {
   text-decoration-style: solid;
 }
 
+.chapter-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.35rem 0.15rem;
+}
+
 .chapter-nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 0.65rem;
   margin-top: 1.5rem;
   padding-top: 1rem;
@@ -1491,6 +1530,19 @@ button.quiz-dot.wrong::after {
   line-height: 1;
   margin: 0;
 }
+#iq-countdown,
+.path-summary,
+.path-badges,
+.badge-rosette,
+.admin-stat dd {
+  font-variant-numeric: tabular-nums;
+}
+.path-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
 .bbiq-band {
   display: inline-flex;
   align-items: center;
@@ -1579,6 +1631,7 @@ button.quiz-dot.wrong::after {
   font-size: var(--text-sm);
   color: var(--color-muted);
   min-height: 1.25em;
+  font-variant-numeric: tabular-nums;
 }
 
 .token {
@@ -1677,6 +1730,81 @@ button.quiz-dot.wrong::after {
 .readme-section ul,
 .readme-section ol { padding-left: 1.4rem; }
 .readme-section li { margin-bottom: 0.3rem; }
+
+/* ===================================================================
+   GLOSSARY
+   =================================================================== */
+
+.glossary-search {
+  margin: 0 0 0.85rem;
+}
+.glossary-search input[type="search"] {
+  width: 100%;
+}
+#glossary-live {
+  font-variant-numeric: tabular-nums;
+  margin: 0.4rem 0 0;
+}
+.glossary-az {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 1.15rem;
+}
+.glossary-az-link,
+.glossary-az-idle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.25rem;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+.glossary-az-link {
+  color: var(--brand-navy);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+}
+.glossary-az-link:hover,
+.glossary-az-link:focus-visible {
+  background: var(--brand-navy);
+  color: var(--brand-white);
+  border-color: var(--brand-navy);
+}
+.glossary-az-idle {
+  color: var(--color-muted);
+  background: transparent;
+  border: 1px solid transparent;
+}
+.glossary-letter-group {
+  margin: 0 0 1.25rem;
+  scroll-margin-top: 8.5rem;
+}
+.glossary-letter-group .section-heading {
+  scroll-margin-top: 8.5rem;
+}
+.glossary-entry {
+  margin: 0 0 0.75rem;
+}
+.glossary-entry h4 {
+  margin-bottom: 0.35rem;
+}
+.glossary-chapters {
+  margin: 0.45rem 0 0;
+}
+.glossary-chapters a,
+.glossary-chapters .term-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.glossary-popover p {
+  margin: 0.4rem 0;
+}
 
 .help-values {
   display: flex;
@@ -1820,7 +1948,7 @@ button.quiz-dot.wrong::after {
   gap: 0.5rem 0.75rem;
   width: 100%;
   margin-top: 2rem;
-  padding: 0.5rem 1rem 4.5rem;
+  padding: 0.5rem 11rem 4.5rem 1rem;
   border-top: 1px solid rgba(6, 36, 72, 0.12);
   font-size: var(--text-sm);
   color: var(--color-muted);
@@ -1947,15 +2075,15 @@ button.star-btn {
   font-size: 1.75rem;
   line-height: 1;
   cursor: pointer;
-  color: #cfc9ba;
+  color: var(--ink-muted);
   transition: color 0.15s ease;
   min-height: 44px;
   min-width: 44px;
   border-radius: 0;
 }
-button.star-btn.star-on { color: #e8a317; }
+button.star-btn.star-on { color: #8a5a00; }
 button.star-btn:hover {
-  color: #e8a317;
+  color: #8a5a00;
   background: none;
   border: none;
 }
@@ -2004,6 +2132,7 @@ button.star-btn:focus-visible {
   font-size: var(--text-xs);
   color: var(--color-muted);
   margin-top: 0.2rem;
+  font-variant-numeric: tabular-nums;
 }
 .feedback-error {
   color: var(--brand-red);
@@ -2110,6 +2239,7 @@ h2.changelog-version {
   color: var(--brand-navy);
   border-bottom: none;
   padding-bottom: 0;
+  font-variant-numeric: tabular-nums;
 }
 .changelog-badge {
   font-size: var(--text-xs);
@@ -2126,6 +2256,7 @@ h2.changelog-version {
   font-weight: 400;
   color: var(--color-muted);
   margin-left: auto;
+  font-variant-numeric: tabular-nums;
 }
 .changelog-title {
   font-weight: 600;
@@ -2189,16 +2320,6 @@ body.reduced-motion *::after {
     align-items: start;
   }
 
-  .widget-body {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: flex-start;
-  }
-  .widget-body > * {
-    flex: 1 1 16rem;
-    min-width: 0;
-  }
-
   .app-footer > * + *::before {
     content: "·";
     margin-right: 0.75rem;
@@ -2209,7 +2330,7 @@ body.reduced-motion *::after {
 }
 
 @media (min-width: 1024px) {
-  #app-main { padding: 1.25rem 1.5rem; }
+  #app-main { padding: 1.25rem 1.5rem 5.5rem; }
 
   .hero {
     min-height: 22rem;
@@ -2220,10 +2341,35 @@ body.reduced-motion *::after {
   .chapter-grid {
     grid-template-columns: 1fr 1fr 1fr;
   }
+
+  .widget-body {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .widget-body > * {
+    flex: 1 1 16rem;
+    min-width: 0;
+  }
 }
 
 @media (max-width: 767px) {
-  #app-main { padding: 0.75rem; }
+  .widget-body,
+  .quiz-hotspot,
+  .section-diagram {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .widget .hrl-svg,
+  .quiz-hotspot .hrl-svg {
+    min-width: 22rem;
+    width: 22rem;
+    max-width: none;
+  }
+}
+
+@media (max-width: 767px) {
+  #app-main { padding: 0.75rem 0.75rem 5.75rem; }
 
   .view {
     padding: 0.9rem 0.9rem 1.2rem;
@@ -2258,8 +2404,12 @@ body.reduced-motion *::after {
 
   .app-footer {
     gap: 0.35rem 0.65rem;
-    padding: 0.65rem 0.75rem 4.75rem;
+    padding: 0.65rem 3.75rem 4.75rem 0.75rem;
     text-align: center;
+  }
+
+  #toast-root {
+    top: 9.75rem;
   }
 }
 
