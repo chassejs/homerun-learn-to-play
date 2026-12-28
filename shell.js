@@ -174,7 +174,7 @@ window.HRL_SHELL = (function () {
       closeBtn.style.background = 'transparent';
       closeBtn.style.border = '1px solid rgba(255,255,255,0.55)';
       closeBtn.style.color = 'inherit';
-      closeBtn.style.minHeight = '32px';
+      closeBtn.style.minHeight = '44px';
       closeBtn.style.marginLeft = '0.6rem';
       closeBtn.addEventListener('click', function () {
         if (timer) clearTimeout(timer);
@@ -417,7 +417,7 @@ window.HRL_SHELL = (function () {
         theta: 0
       });
     }
-    renderHome();
+    showView('home');
     toast('Starting from the beginning, in the Rookie tier. Every chapter stays unlocked.', 'info');
   }
 
