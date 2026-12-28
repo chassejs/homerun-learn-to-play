@@ -597,10 +597,6 @@ window.HRL_LEARN = (function () {
     badgeText = badgeCount() === 1 ? '1 badge earned' : badgeCount() + ' badges earned';
     badgesEl.appendChild(rosette);
     badgesEl.appendChild(el('span', { text: badgeText }));
-    badgesEl.style.display = 'flex';
-    badgesEl.style.alignItems = 'center';
-    badgesEl.style.gap = '0.75rem';
-    badgesEl.style.marginTop = '0.75rem';
     summary.appendChild(badgesEl);
 
     if (placed) {
@@ -1396,7 +1392,7 @@ window.HRL_LEARN = (function () {
       });
       nav.appendChild(prevBtn);
     }
-    back = el('a', { href: '#view-path', text: 'Back to My Path' });
+    back = el('a', { href: '#view-path', class: 'chapter-back', text: 'Back to My Path' });
     back.addEventListener('click', function (e) {
       if (e.preventDefault) e.preventDefault();
       showPath();
@@ -1559,7 +1555,7 @@ window.HRL_LEARN = (function () {
       ));
       for (i = 0; i < LETTERS.length; i++) {
         span = el('span', { class: 'glossary-az-idle', text: LETTERS.charAt(i) });
-        span.style.opacity = '0.4';
+        span.setAttribute('aria-hidden', 'true');
         azNav.appendChild(span);
       }
       return;
@@ -1582,7 +1578,7 @@ window.HRL_LEARN = (function () {
         azNav.appendChild(link);
       } else {
         span = el('span', { class: 'glossary-az-idle', text: ch });
-        span.style.opacity = '0.4';
+        span.setAttribute('aria-hidden', 'true');
         azNav.appendChild(span);
       }
     }
@@ -1662,10 +1658,6 @@ window.HRL_LEARN = (function () {
 
     az = el('nav', { class: 'glossary-az' });
     az.setAttribute('aria-label', 'Jump to letter');
-    az.style.display = 'flex';
-    az.style.flexWrap = 'wrap';
-    az.style.gap = '0.35rem 0.55rem';
-    az.style.margin = '0 0 1rem';
     rootEl.appendChild(az);
 
     results = el('div', { class: 'glossary-results', id: 'glossary-results' });

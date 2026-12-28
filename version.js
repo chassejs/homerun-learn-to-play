@@ -19,14 +19,14 @@ window.HRL_VERSION = (function () {
   'use strict';
 
   // Human-facing release label shown in the UI and embedded in every backup.
-  var APP_VERSION = '1.5';
+  var APP_VERSION = '1.6';
 
   // Identity of this specific build. Unlike APP_VERSION it changes on every
   // bump, so the update check can spot a redeploy even at the same label.
-  var BUILD_ID = '93bd7cecee';
+  var BUILD_ID = '376897d2db';
 
   // When this build was stamped, ISO-8601 UTC.
-  var BUILD_TIME = '2026-12-27T17:23:19Z';
+  var BUILD_TIME = '2026-12-28T09:19:09Z';
 
   // Governs backup/restore compatibility. Incremented independently of
   // APP_VERSION when the exported JSON payload shape changes.

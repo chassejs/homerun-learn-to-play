@@ -10,6 +10,20 @@ window.HRL_CHANGELOG = (function () {
 
   return [
     {
+      version: '1.6',
+      date: '2026-12-28',
+      type: 'minor',
+      title: 'Easier glossary, dialogs, and small-screen reading',
+      highlights: [
+        'Glossary letters are large enough to tap, and a search with no matches still shows a clear empty state.',
+        'Feedback stars are darker so they stay visible on a white form.',
+        'Feedback, glossary, and What\'s-new dialogs keep keyboard focus inside until you close them.',
+        'Timers, scores, and progress counts use even-width digits so they do not jump as the numbers change.',
+        'Status messages sit below the top bar, and pages leave room so the last lines of a lesson stay readable.',
+        'Skipping placement now returns you to Home instead of leaving the quiz on screen.'
+      ]
+    },
+    {
       version: '1.5',
       date: '2026-12-27',
       type: 'minor',

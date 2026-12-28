@@ -4,6 +4,15 @@
 
 Numbering scheme: a minor update adds 0.1; a major update adds 1.0 and resets the minor to 0.
 
+## 1.6 — 2026-12-28
+
+- Glossary letters are large enough to tap, and a search with no matches still shows a clear empty state.
+- Feedback stars are darker so they stay visible on a white form.
+- Feedback, glossary, and What's-new dialogs keep keyboard focus inside until you close them.
+- Timers, scores, and progress counts use even-width digits so they do not jump as the numbers change.
+- Status messages sit below the top bar, and pages leave room so the last lines of a lesson stay readable.
+- Skipping placement now returns you to Home instead of leaving the quiz on screen.
+
 ## 1.5 — 2026-12-27
 
 - Screen readers now announce quiz answers as buttons, so it is clear they can be chosen.
